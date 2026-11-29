@@ -5,26 +5,11 @@ summary: Building a Transformer language model from scratch. Tokenization, archi
 
 Notes on the material covered by Stanford CS336 (Language Modeling from Scratch), Assignment 1. These are concept notes, not a walkthrough of the graded problems: they cover what you need to understand to build a tokenizer, a decoder-only Transformer, an optimizer and a training loop using nothing but tensor primitives.
 
-## Contents
-
-- [1. Text as bytes](#part-1)
-- [2. Tokenization](#part-2)
-- [3. Language modeling basics](#part-3)
-- [4. Transformer building blocks](#part-4)
-- [5. The full model](#part-5)
-- [6. Optimization](#part-6)
-- [7. Training in practice](#part-7)
-- [8. Text generation](#part-8)
-- [9. What the design choices buy you](#part-9)
-- [Appendix](#part-10)
-
-## Conventions
+**Conventions**
 
 - $B$ is batch size, $T$ is sequence length, $V$ is vocabulary size, $d$ is the model width (`d_model`), $h$ is the number of attention heads, $L$ is the number of layers.
 - Vectors are treated as **column vectors** in the math ($y = Wx$), which is why a linear layer's weight has shape `(d_out, d_in)`. In code the batch-like dimensions always come first and the feature dimension comes last.
 - Code is PyTorch. In the spirit of "from scratch," it uses `nn.Module`, `nn.Parameter` and tensor operations, but none of the prebuilt layers such as `nn.Linear` or `nn.MultiheadAttention`.
-
-<a id="part-1"></a>
 
 ## 1. Text as bytes
 
@@ -136,8 +121,6 @@ With `errors="replace"`, malformed bytes become `U+FFFD` (�) and decoding neve
 - Unicode maps characters to integers. UTF-8 maps those integers to one to four bytes.
 - Tokenizers start from UTF-8 bytes: a 256-entry base vocabulary that covers all text.
 - Bytes only decode in complete groups. Concatenate before decoding, and decode model output with `errors="replace"`.
-
-<a id="part-2"></a>
 
 ## 2. Tokenization
 
@@ -434,8 +417,6 @@ Other things to keep in mind:
 - Encoding replays merges in learned order. Decoding concatenates bytes and decodes once, tolerantly.
 - Speed comes from parallel pre-tokenization, incremental pair counts, and caching.
 
-<a id="part-3"></a>
-
 ## 3. Language modeling basics
 
 ### 3.1 Autoregressive factorization
@@ -541,8 +522,6 @@ $$\text{bits per byte} = \frac{\text{loss in nats per token}}{\ln 2 \times \text
 - The model maps $(B, T)$ token IDs to $(B, T, V)$ logits, and one forward pass trains all $T$ positions at once thanks to causal masking.
 - The loss is mean cross-entropy, computed with the log-sum-exp trick. Expect about $\ln V$ at initialization.
 - Perplexity is $\exp(\text{loss})$. Use bits per byte to compare across tokenizers.
-
-<a id="part-4"></a>
 
 ## 4. Transformer building blocks
 
@@ -911,8 +890,6 @@ A good test of an implementation: for random $q$ and $k$, the dot product of RoP
 - Multi-head attention runs several attentions in parallel subspaces, with heads handled as a batch dimension.
 - RoPE rotates queries and keys so that attention scores depend on relative position.
 
-<a id="part-5"></a>
-
 ## 5. The full model
 
 ### 5.1 The Transformer block and the residual stream
@@ -1090,8 +1067,6 @@ So the fixed cost is about $4P$ floats ($16P$ bytes in single precision), and th
 - The LM is embedding → $L$ blocks → final norm → linear head, and it returns logits.
 - Parameters: $2Vd + L(4d^2 + 3\,d\,d_\text{ff})$, up to small terms. Compute per token is about twice the non-embedding parameter count.
 - The FFN dominates compute at ordinary context lengths. Attention's $T^2$ terms dominate only for very long contexts.
-
-<a id="part-6"></a>
 
 ## 6. Optimization
 
@@ -1315,8 +1290,6 @@ optimizer.step()
 - AdamW applies weight decay directly to the weights, outside the adaptive update.
 - Warm up linearly, then decay along a cosine. Clip the global gradient norm.
 
-<a id="part-7"></a>
-
 ## 7. Training in practice
 
 The model, loss and optimizer are in place. This chapter covers the plumbing that turns them into a training run: feeding data, saving progress, the loop itself, and how to choose and debug hyperparameters.
@@ -1530,8 +1503,6 @@ Change one thing at a time, and keep a log of what was tried and what happened.
 - Verify the initial loss, overfit one batch, then scale up.
 - Tune the learning rate first, on a log grid. The best value is usually just under the unstable one.
 
-<a id="part-8"></a>
-
 ## 8. Text generation
 
 A trained language model gives a distribution over the next token. Generating text means using that distribution repeatedly. This procedure is called **decoding**.
@@ -1655,8 +1626,6 @@ Sample quality is also a useful qualitative check during training, alongside the
 - Temperature sharpens or flattens the distribution without changing token ranks.
 - Top-p keeps the smallest high-probability set with mass at least $p$, adapting to the model's confidence.
 
-<a id="part-9"></a>
-
 ## 9. What the design choices buy you
 
 The architecture in these notes differs from the 2017 Transformer in several ways. The way to find out whether a design choice matters is an **ablation**: remove or change one component, keep everything else fixed, and compare learning curves.
@@ -1765,8 +1734,6 @@ When the budget is wall-clock time, throughput improvements are often worth more
 | Task | Translation | Next-token prediction on raw text |
 
 The core idea, stacked self-attention and feed-forward layers on a residual stream, is unchanged. Nearly everything around it has been simplified or replaced, and most of the replacements point the same way: fewer parameters that do not earn their keep, cleaner gradient flow, and better behavior at large depth and long context.
-
-<a id="part-10"></a>
 
 ## Appendix
 

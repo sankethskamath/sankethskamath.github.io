@@ -63,13 +63,18 @@ def nice_date(d):
 
 
 def render_markdown(text):
-    """Markdown to HTML. Math is left as LaTeX inside .arithmatex elements for KaTeX to typeset in the browser."""
-    out = markdown.markdown(
-        text,
-        extensions=["fenced_code", "tables", "footnotes", "smarty", "pymdownx.arithmatex"],
-        extension_configs={"pymdownx.arithmatex": {"generic": True}},
+    """Markdown to HTML, plus the outline of its headings.
+
+    Math is left as LaTeX inside .arithmatex elements for KaTeX to typeset in the browser.
+    Every heading gets an id, and the ## and ### headings are returned as a nested list
+    for the contents panel beside long posts and notes.
+    """
+    md = markdown.Markdown(
+        extensions=["fenced_code", "tables", "footnotes", "smarty", "pymdownx.arithmatex", "toc"],
+        extension_configs={"pymdownx.arithmatex": {"generic": True}, "toc": {"toc_depth": "2-3"}},
         output_format="html5",
     )
+    out = md.convert(text)
 
     # An image on its own line becomes a figure; its "title" becomes the caption.
     def figure(match):
@@ -79,7 +84,7 @@ def render_markdown(text):
         img = re.sub(r' title="[^"]*"', "", img).replace("<img ", '<img loading="lazy" ', 1)
         return f"<figure>{img}{caption}</figure>"
 
-    return re.sub(r"<p>(<img [^>]*>)</p>", figure, out)
+    return re.sub(r"<p>(<img [^>]*>)</p>", figure, out), md.toc_tokens
 
 
 def load_entries(folder):
@@ -97,7 +102,7 @@ def load_entries(folder):
                 key, _, value = line.partition(":")
                 meta[key.strip()] = value.strip()
         words = len(re.findall(r"\w+", body))
-        body_html = render_markdown(body)
+        body_html, outline = render_markdown(body)
         summary = meta.get("summary", "")
         if not summary:                      # fall back to the start of the first paragraph
             first = re.search(r"<p>(.*?)</p>", body_html, re.S)
@@ -110,6 +115,7 @@ def load_entries(folder):
             "summary": summary,
             "sample": meta.get("sample", "").lower() == "true",
             "html": body_html,
+            "outline": outline if len(outline) >= 3 else [],   # short pieces don't need a contents panel
             "math": 'class="arithmatex"' in body_html,
             "minutes": max(1, round(words / 220)),
         })
@@ -375,19 +381,40 @@ def build_blog(posts):
     return inner_page("blog", "Blog", "Writing on AI research by Sanketh Kamath.", "blog.html", body)
 
 
+def contents_panel(outline):
+    """The contents list for a long post or note: sections, with their subsections nested.
+
+    On wide screens it sits beside the article and follows the reader; on narrow
+    ones it is a bar pinned to the top that opens on tap (see site.js).
+    """
+    def items(tokens):
+        out = []
+        for t in tokens:
+            sub = f"<ol>{items(t['children'])}</ol>" if t["children"] else ""
+            out.append(f'<li><a href="#{esc(t["id"])}">{t["name"]}</a>{sub}</li>')
+        return "".join(out)
+
+    return f"""    <nav class="toc" aria-label="Contents">
+      <button class="toc-toggle mono" type="button" aria-expanded="false" aria-controls="toc-list"><span class="toc-label">Contents</span><span class="toc-current"></span></button>
+      <ol class="toc-list" id="toc-list">{items(outline)}</ol>
+    </nav>
+"""
+
+
 def build_entry(e, kind):
     """The page for one blog post (kind "posts") or one note (kind "notes")."""
     section, back, label = ("blog", "../blog.html", "All posts") if kind == "posts" else ("notes", "../notes.html", "All notes")
+    toc = contents_panel(e["outline"]) if e["outline"] else ""
     body = f"""  <header class="page-head">
     <h1 class="page-title post-title">{esc(e['title'])}</h1>
   </header>
-  <div class="post-layout">
+  <div class="post-layout{' has-toc' if toc else ''}">
     <div class="post-side mono">
       <span>{nice_date(e['date'])}</span>
       <span>{e['minutes']} min read</span>
       <a href="{back}">← {label}</a>
     </div>
-    <article class="prose">
+{toc}    <article class="prose">
 {e['html']}
     </article>
   </div>"""

@@ -357,6 +357,8 @@ a:focus-visible, button:focus-visible, #grab:focus-visible { outline: 2px solid 
 .prose { max-width: 41rem; display: flex; flex-direction: column; gap: 1.25rem; font-size: 1.125rem; line-height: 1.7; }
 .prose h2 { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.015em; margin-top: 1.25rem; }
 .prose h3 { font-size: 1.125rem; font-weight: 600; margin-top: 0.5rem; }
+.prose h4 { margin: 0.25rem 0 0; font-size: 1em; font-weight: 600; color: var(--muted); }
+.prose h2, .prose h3, .prose h4 { scroll-margin-top: 1.5rem; }
 .prose ul, .prose ol { padding-left: 1.375rem; display: flex; flex-direction: column; gap: 0.375rem; }
 .prose li::marker { color: var(--muted); }
 .prose blockquote { padding-left: 1.25rem; border-left: 2px solid var(--accent); font-family: var(--font-display); font-style: italic; font-size: 1.25rem; line-height: 1.5; }
@@ -373,6 +375,49 @@ a:focus-visible, button:focus-visible, #grab:focus-visible { outline: 2px solid 
 .prose div.arithmatex { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
 .prose .katex { font-size: 1.1em; }
 .prose .katex-display { margin: 0; }
+
+/* Long posts and notes: a contents panel, and a column that scales with the screen.
+   The article keeps a readable line length (about 75 characters) at every size:
+   on phones it fills the screen, on laptops it sits beside the contents, and on
+   very large displays the whole page scales up a little so it doesn't look lost. */
+html:has(.has-toc) { font-size: clamp(100%, 0.45rem + 0.55vw, 125%); scroll-behavior: smooth; }
+body:has(.has-toc) { --page: 68rem; }
+.post-layout.has-toc { display: block; }
+.has-toc .post-side { position: static; flex-direction: row; flex-wrap: wrap; padding: 0 0 1rem; }
+.has-toc .prose { max-width: 46rem; font-size: clamp(1rem, 0.94rem + 0.3vw, 1.125rem); }
+.has-toc .prose > * { min-width: 0; max-width: 100%; }
+.has-toc .prose h2 { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+.has-toc .prose h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.has-toc .prose h3 { font-size: 1.3125em; line-height: 1.3; margin-top: 1.25rem; }
+.has-toc .prose h2, .has-toc .prose h3, .has-toc .prose h4 { scroll-margin-top: 4.25rem; }
+
+.toc { position: sticky; top: 0; z-index: 5; margin: 0 calc(-1 * var(--pad)) 1.75rem; padding: 0 var(--pad); background: var(--bg); border-block: 1px solid var(--line); }
+.toc-toggle { display: flex; align-items: baseline; gap: 0.75rem; width: 100%; padding: 0.8125rem 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.toc-label { flex: none; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; font-weight: 500; }
+.toc-label::after { content: " +"; color: var(--accent); }
+.toc.is-open .toc-label::after { content: " –"; }
+.toc-current { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc-list { display: none; max-height: 62vh; max-height: 62svh; overflow-y: auto; overscroll-behavior: contain; padding: 0 0 1rem; font-size: 0.9375rem; line-height: 1.35; }
+.toc.is-open .toc-list { display: block; }
+.toc a { display: block; padding: 0.3125rem 0 0.3125rem 0.75rem; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--ink); }
+.toc a.is-current { color: var(--ink); border-left-color: var(--accent); }
+.toc-list > li > a { color: var(--ink); font-weight: 500; }
+.toc-list ol { display: none; margin: 0.125rem 0 0.5rem 0.75rem; font-size: 0.875rem; }
+.toc-list li.is-active > ol { display: block; }
+
+@media (min-width: 64rem) {
+  .post-layout.has-toc { display: grid; grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.5rem clamp(2rem, 4vw, 4rem); }
+  .has-toc .post-side { grid-column: 1; grid-row: 1; padding: 0.375rem 0 0; }
+  .has-toc .prose { grid-column: 2; grid-row: 1 / span 2; }
+  .has-toc .prose h2, .has-toc .prose h3, .has-toc .prose h4 { scroll-margin-top: 1.5rem; }
+  .toc { grid-column: 1; grid-row: 2; align-self: start; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 0 0.5rem 0 0; background: none; border: 0; scrollbar-width: thin; }
+  .toc-toggle { padding: 0 0 0.75rem; cursor: default; pointer-events: none; }
+  .toc-label::after, .toc.is-open .toc-label::after { content: none; }
+  .toc-current { display: none; }
+  .toc-list, .toc.is-open .toc-list { display: block; max-height: none; overflow: visible; padding: 0; }
+}
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); }
@@ -391,6 +436,7 @@ a:focus-visible, button:focus-visible, #grab:focus-visible { outline: 2px solid 
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
+  html:has(.has-toc) { scroll-behavior: auto; }
   .pill, .pill::after, .mark, .btn, .row-title a::after, .download-btn, .download-btn::after { transition: none; }
 }
 
@@ -400,7 +446,7 @@ a:focus-visible, button:focus-visible, #grab:focus-visible { outline: 2px solid 
   :root { --bg: #fff; --surface: #f3f3f3; --ink: #111; --muted: #444; --line: #cfcfcf; --accent: #111; color-scheme: light; }
   @page { size: letter; margin: 0.6in 0.7in; }
   body { display: block; min-height: 0; font-size: 10.5pt; line-height: 1.45; }
-  .site-header, .site-footer, .download-bar, .page-head, .viewer-head { display: none; }
+  .site-header, .site-footer, .download-bar, .page-head, .viewer-head, .toc { display: none; }
   .sheet { box-shadow: none; max-width: none; }
   .page { max-width: none; padding: 0; }
   .page-body { padding-bottom: 0; }
