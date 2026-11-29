@@ -39,15 +39,17 @@
   <div class="post-layout has-toc">
     <div class="post-side mono">
       <span>Nov 29, 2026</span>
-      <span>70 min read</span>
+      <span>66 min read</span>
       <a href="../notes.html">← All notes</a>
     </div>
     <nav class="toc" aria-label="Contents">
       <button class="toc-toggle mono" type="button" aria-expanded="false" aria-controls="toc-list"><span class="toc-label">Contents</span><span class="toc-current"></span></button>
-      <ol class="toc-list" id="toc-list"><li><a href="#1-text-as-bytes">1. Text as bytes</a><ol><li><a href="#11-unicode-code-points-and-encodings">1.1 Unicode code points and encodings</a></li><li><a href="#12-utf-8-in-detail">1.2 UTF-8 in detail</a></li><li><a href="#13-what-goes-wrong-when-you-decode-carelessly">1.3 What goes wrong when you decode carelessly</a></li></ol></li><li><a href="#2-tokenization">2. Tokenization</a><ol><li><a href="#21-the-design-space">2.1 The design space</a></li><li><a href="#22-byte-pair-encoding-the-training-algorithm">2.2 Byte-pair encoding: the training algorithm</a></li><li><a href="#23-pre-tokenization-and-special-tokens">2.3 Pre-tokenization and special tokens</a></li><li><a href="#24-encoding-and-decoding-with-a-trained-vocabulary">2.4 Encoding and decoding with a trained vocabulary</a></li><li><a href="#25-making-bpe-fast">2.5 Making BPE fast</a></li><li><a href="#26-vocabulary-size-and-compression-ratio">2.6 Vocabulary size and compression ratio</a></li></ol></li><li><a href="#3-language-modeling-basics">3. Language modeling basics</a><ol><li><a href="#31-autoregressive-factorization">3.1 Autoregressive factorization</a></li><li><a href="#32-from-token-ids-to-logits">3.2 From token IDs to logits</a></li><li><a href="#33-cross-entropy-and-perplexity">3.3 Cross-entropy and perplexity</a></li></ol></li><li><a href="#4-transformer-building-blocks">4. Transformer building blocks</a><ol><li><a href="#41-linear-layers-embeddings-and-initialization">4.1 Linear layers, embeddings and initialization</a></li><li><a href="#42-normalization">4.2 Normalization</a></li><li><a href="#43-feed-forward-networks">4.3 Feed-forward networks</a></li><li><a href="#44-softmax">4.4 Softmax</a></li><li><a href="#45-scaled-dot-product-attention">4.5 Scaled dot-product attention</a></li><li><a href="#46-causal-masking">4.6 Causal masking</a></li><li><a href="#47-multi-head-self-attention">4.7 Multi-head self-attention</a></li><li><a href="#48-position-information">4.8 Position information</a></li><li><a href="#49-rope-rotary-position-embeddings">4.9 RoPE: rotary position embeddings</a></li></ol></li><li><a href="#5-the-full-model">5. The full model</a><ol><li><a href="#51-the-transformer-block-and-the-residual-stream">5.1 The Transformer block and the residual stream</a></li><li><a href="#52-the-decoder-only-lm-end-to-end">5.2 The decoder-only LM end to end</a></li><li><a href="#53-weight-tying-and-the-output-head">5.3 Weight tying and the output head</a></li><li><a href="#54-resource-accounting">5.4 Resource accounting</a></li></ol></li><li><a href="#6-optimization">6. Optimization</a><ol><li><a href="#61-sgd-and-the-effect-of-the-learning-rate">6.1 SGD and the effect of the learning rate</a></li><li><a href="#62-momentum-rmsprop-adam-the-lineage">6.2 Momentum, RMSProp, Adam: the lineage</a></li><li><a href="#63-adamw">6.3 AdamW</a></li><li><a href="#64-learning-rate-schedules">6.4 Learning-rate schedules</a></li><li><a href="#65-gradient-clipping">6.5 Gradient clipping</a></li><li><a href="#66-how-an-optimizer-is-structured-in-pytorch">6.6 How an optimizer is structured in PyTorch</a></li></ol></li><li><a href="#7-training-in-practice">7. Training in practice</a><ol><li><a href="#71-data-loading">7.1 Data loading</a></li><li><a href="#72-checkpointing">7.2 Checkpointing</a></li><li><a href="#73-the-training-loop">7.3 The training loop</a></li><li><a href="#74-hyperparameter-sensitivity">7.4 Hyperparameter sensitivity</a></li></ol></li><li><a href="#8-text-generation">8. Text generation</a><ol><li><a href="#81-autoregressive-decoding">8.1 Autoregressive decoding</a></li><li><a href="#82-temperature">8.2 Temperature</a></li><li><a href="#83-top-k-and-top-p-sampling">8.3 Top-k and top-p sampling</a></li></ol></li><li><a href="#9-what-the-design-choices-buy-you">9. What the design choices buy you</a><ol><li><a href="#91-ablations">9.1 Ablations</a></li><li><a href="#92-small-clean-data-versus-large-messy-data">9.2 Small clean data versus large messy data</a></li><li><a href="#93-the-2017-transformer-versus-a-modern-llm">9.3 The 2017 Transformer versus a modern LLM</a></li></ol></li><li><a href="#appendix">Appendix</a><ol><li><a href="#a-tensor-shape-cheat-sheet">A. Tensor shape cheat sheet</a></li><li><a href="#b-einsum-and-einops-primer">B. einsum and einops primer</a></li><li><a href="#c-common-bugs">C. Common bugs</a></li><li><a href="#d-papers-and-further-reading">D. Papers and further reading</a></li></ol></li></ol>
+      <ol class="toc-list" id="toc-list"><li><a href="#1-text-as-bytes">1. Text as bytes</a><ol><li><a href="#11-unicode-and-utf-8">1.1 Unicode and UTF-8</a></li><li><a href="#12-why-bytes">1.2 Why bytes</a></li><li><a href="#13-decoding-carelessly">1.3 Decoding carelessly</a></li></ol></li><li><a href="#2-tokenization">2. Tokenization</a><ol><li><a href="#21-the-design-space">2.1 The design space</a></li><li><a href="#22-byte-pair-encoding-the-training-algorithm">2.2 Byte-pair encoding: the training algorithm</a></li><li><a href="#23-pre-tokenization-and-special-tokens">2.3 Pre-tokenization and special tokens</a></li><li><a href="#24-encoding-and-decoding-with-a-trained-vocabulary">2.4 Encoding and decoding with a trained vocabulary</a></li><li><a href="#25-making-bpe-fast">2.5 Making BPE fast</a></li><li><a href="#26-vocabulary-size-and-compression-ratio">2.6 Vocabulary size and compression ratio</a></li></ol></li><li><a href="#3-language-modeling-basics">3. Language modeling basics</a><ol><li><a href="#31-autoregressive-factorization">3.1 Autoregressive factorization</a></li><li><a href="#32-from-token-ids-to-logits">3.2 From token IDs to logits</a></li><li><a href="#33-cross-entropy-and-perplexity">3.3 Cross-entropy and perplexity</a></li></ol></li><li><a href="#4-transformer-building-blocks">4. Transformer building blocks</a><ol><li><a href="#41-linear-layers-embeddings-and-initialization">4.1 Linear layers, embeddings and initialization</a></li><li><a href="#42-normalization">4.2 Normalization</a></li><li><a href="#43-feed-forward-networks">4.3 Feed-forward networks</a></li><li><a href="#44-softmax">4.4 Softmax</a></li><li><a href="#45-scaled-dot-product-attention">4.5 Scaled dot-product attention</a></li><li><a href="#46-causal-masking">4.6 Causal masking</a></li><li><a href="#47-multi-head-self-attention">4.7 Multi-head self-attention</a></li><li><a href="#48-position-information">4.8 Position information</a></li><li><a href="#49-rope-rotary-position-embeddings">4.9 RoPE: rotary position embeddings</a></li></ol></li><li><a href="#5-the-full-model">5. The full model</a><ol><li><a href="#51-the-transformer-block-and-the-residual-stream">5.1 The Transformer block and the residual stream</a></li><li><a href="#52-the-decoder-only-lm-end-to-end">5.2 The decoder-only LM end to end</a></li><li><a href="#53-weight-tying-and-the-output-head">5.3 Weight tying and the output head</a></li><li><a href="#54-resource-accounting">5.4 Resource accounting</a></li></ol></li><li><a href="#6-optimization">6. Optimization</a><ol><li><a href="#61-sgd-and-the-effect-of-the-learning-rate">6.1 SGD and the effect of the learning rate</a></li><li><a href="#62-momentum-rmsprop-adam-the-lineage">6.2 Momentum, RMSProp, Adam: the lineage</a></li><li><a href="#63-adamw">6.3 AdamW</a></li><li><a href="#64-learning-rate-schedules">6.4 Learning-rate schedules</a></li><li><a href="#65-gradient-clipping">6.5 Gradient clipping</a></li><li><a href="#66-how-an-optimizer-is-structured-in-pytorch">6.6 How an optimizer is structured in PyTorch</a></li></ol></li><li><a href="#7-training-in-practice">7. Training in practice</a><ol><li><a href="#71-data-loading">7.1 Data loading</a></li><li><a href="#72-checkpointing">7.2 Checkpointing</a></li><li><a href="#73-the-training-loop">7.3 The training loop</a></li><li><a href="#74-hyperparameter-sensitivity">7.4 Hyperparameter sensitivity</a></li></ol></li><li><a href="#8-text-generation">8. Text generation</a><ol><li><a href="#81-autoregressive-decoding">8.1 Autoregressive decoding</a></li><li><a href="#82-temperature">8.2 Temperature</a></li><li><a href="#83-top-k-and-top-p-sampling">8.3 Top-k and top-p sampling</a></li></ol></li><li><a href="#9-what-the-design-choices-buy-you">9. What the design choices buy you</a><ol><li><a href="#91-ablations">9.1 Ablations</a></li><li><a href="#92-small-clean-data-versus-large-messy-data">9.2 Small clean data versus large messy data</a></li><li><a href="#93-the-2017-transformer-versus-a-modern-llm">9.3 The 2017 Transformer versus a modern LLM</a></li></ol></li><li><a href="#appendix">Appendix</a><ol><li><a href="#a-tensor-shape-cheat-sheet">A. Tensor shape cheat sheet</a></li><li><a href="#b-einsum-and-einops-primer">B. einsum and einops primer</a></li><li><a href="#c-common-bugs">C. Common bugs</a></li><li><a href="#d-papers-and-further-reading">D. Papers and further reading</a></li></ol></li></ol>
     </nav>
     <article class="prose">
-<p>Notes on the material covered by Stanford CS336 (Language Modeling from Scratch), Assignment 1. These are concept notes, not a walkthrough of the graded problems: they cover what you need to understand to build a tokenizer, a decoder-only Transformer, an optimizer and a training loop using nothing but tensor primitives.</p>
+<p>These are my notes on the material behind Assignment 1 of Stanford&rsquo;s CS336 (Language Modeling from Scratch): a BPE tokenizer, a decoder-only Transformer, AdamW and a training loop, all built from nothing but tensor operations.</p>
+<p>I wrote them because building a language model from scratch is the fastest way I know to find out which parts you actually understand. It is easy to nod along to &ldquo;attention is a weighted average&rdquo;. It is harder to say why the scores are divided by <span class="arithmatex">\(\sqrt{d_k}\)</span>, or what goes wrong when weight decay is folded into Adam&rsquo;s gradient. So the notes are organized around the questions I&rsquo;d want to be able to answer at a whiteboard, with the derivation and a minimal implementation for each piece.</p>
+<p>They are not assignment solutions. The code is the smallest version that shows the idea, and in a few places (the optimizer lineage, top-k sampling, weight tying) the notes go a little past the handout because the extra context is what made the idea click.</p>
 <p><strong>Conventions</strong></p>
 <ul>
 <li><span class="arithmatex">\(B\)</span> is batch size, <span class="arithmatex">\(T\)</span> is sequence length, <span class="arithmatex">\(V\)</span> is vocabulary size, <span class="arithmatex">\(d\)</span> is the model width (<code>d_model</code>), <span class="arithmatex">\(h\)</span> is the number of attention heads, <span class="arithmatex">\(L\)</span> is the number of layers.</li>
@@ -55,26 +57,15 @@
 <li>Code is PyTorch. In the spirit of &ldquo;from scratch,&rdquo; it uses <code>nn.Module</code>, <code>nn.Parameter</code> and tensor operations, but none of the prebuilt layers such as <code>nn.Linear</code> or <code>nn.MultiheadAttention</code>.</li>
 </ul>
 <h2 id="1-text-as-bytes">1. Text as bytes</h2>
-<p>A language model works on sequences of integers. Before any modeling happens, text has to become integers, and the first decision is what the atomic unit is. Modern tokenizers start from <strong>bytes</strong>, so it is worth being precise about how text becomes bytes.</p>
-<h3 id="11-unicode-code-points-and-encodings">1.1 Unicode code points and encodings</h3>
-<p><strong>Unicode</strong> is a standard that assigns an integer, called a <em>code point</em>, to every character: letters, digits, CJK ideographs, emoji, control characters. There are well over 150,000 assigned characters, and the code space runs from <code>U+0000</code> to <code>U+10FFFF</code> (about 1.1 million possible values).</p>
-<p>In Python, <code>ord</code> and <code>chr</code> convert between a one-character string and its code point:</p>
+<p>A language model works on sequences of integers, so the first design decision is what the atomic unit of text is. Modern tokenizers start from bytes. This chapter is short, but the one bug it warns about (decoding bytes carelessly) shows up again in every tokenizer.</p>
+<h3 id="11-unicode-and-utf-8">1.1 Unicode and UTF-8</h3>
+<p>Unicode assigns an integer, a <em>code point</em>, to every character. A Python <code>str</code> is a sequence of code points, and <code>ord</code> and <code>chr</code> convert between a character and its number:</p>
 <pre><code class="language-python">&gt;&gt;&gt; ord(&quot;牛&quot;)
 29275
 &gt;&gt;&gt; chr(29275)
 '牛'
-&gt;&gt;&gt; hex(ord(&quot;牛&quot;))
-'0x725b'
 </code></pre>
-<p>A Python <code>str</code> is a sequence of code points. A code point is an abstract number. It says nothing about how the character is stored on disk or sent over a network. That is the job of an <strong>encoding</strong>, a rule for turning code points into bytes.</p>
-<p>Two things are easy to confuse:</p>
-<ul>
-<li><strong>Character set</strong> (Unicode): which integer stands for which character.</li>
-<li><strong>Encoding</strong> (UTF-8, UTF-16, UTF-32): how each integer is laid out as bytes.</li>
-</ul>
-<p>A side note on <code>chr(0)</code>: it is the null character. Its <code>repr</code> is <code>'\x00'</code>, but printing it shows nothing visible. The difference between <code>repr(s)</code> (an unambiguous representation) and <code>print(s)</code> (the rendered text) matters whenever you debug tokenizers, because whitespace and control characters look identical or invisible when printed.</p>
-<h3 id="12-utf-8-in-detail">1.2 UTF-8 in detail</h3>
-<p>UTF-8 is a variable-length encoding: each code point becomes one to four bytes.</p>
+<p>A code point is an abstract number. How it is stored is a separate question, answered by an <strong>encoding</strong>. UTF-8 is the one that matters: it turns each code point into one to four bytes.</p>
 <table>
 <thead>
 <tr>
@@ -106,7 +97,7 @@
 </tr>
 </tbody>
 </table>
-<p>The <code>x</code> bits hold the code point, most significant bits first. Worked example for 牛 (<code>U+725B</code>):</p>
+<p>The <code>x</code> bits hold the code point. For 牛 (<code>U+725B</code>):</p>
 <pre><code>0x725B           = 0111 0010 0101 1011          (16 bits, so 3-byte form)
 split 4 / 6 / 6  = 0111 | 001001 | 011011
 add prefixes     = 1110 0111 | 10 001001 | 10 011011
@@ -114,74 +105,27 @@ bytes            = E7 89 9B
 </code></pre>
 <pre><code class="language-python">&gt;&gt;&gt; &quot;牛&quot;.encode(&quot;utf-8&quot;)
 b'\xe7\x89\x9b'
-&gt;&gt;&gt; list(&quot;hello! こんにちは!&quot;.encode(&quot;utf-8&quot;))   # 7 + 5*3 + 1 = 23 bytes
-[104, 101, 108, 108, 111, 33, 32, 227, 129, 147, ...]
+&gt;&gt;&gt; len(&quot;hello! こんにちは!&quot;.encode(&quot;utf-8&quot;))   # 7 + 5*3 + 1
+23
 </code></pre>
-<p>Properties that fall out of this design:</p>
-<ul>
-<li><strong>ASCII compatible.</strong> Any ASCII text is already valid UTF-8, one byte per character.</li>
-<li><strong>Self-synchronizing.</strong> A byte starting with <code>10</code> is always a continuation byte, and a byte starting with <code>0</code>, <code>110</code>, <code>1110</code> or <code>11110</code> always starts a character. You can jump into the middle of a stream and find the next character boundary.</li>
-<li><strong>Not every byte sequence is valid.</strong> A lead byte must be followed by the right number of continuation bytes. The bytes <code>0xC0</code>, <code>0xC1</code> and <code>0xF5</code> to <code>0xFF</code> never appear at all.</li>
-</ul>
-<h4 id="why-utf-8-and-not-utf-16-or-utf-32">Why UTF-8 and not UTF-16 or UTF-32</h4>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>UTF-8</th>
-<th>UTF-16</th>
-<th>UTF-32</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Bytes per code point</td>
-<td>1 to 4</td>
-<td>2 or 4</td>
-<td>4</td>
-</tr>
-<tr>
-<td><code>"hello"</code></td>
-<td>5 bytes</td>
-<td>10 bytes</td>
-<td>20 bytes</td>
-</tr>
-<tr>
-<td>ASCII compatible</td>
-<td>yes</td>
-<td>no</td>
-<td>no</td>
-</tr>
-<tr>
-<td>Byte-order issues</td>
-<td>none</td>
-<td>needs BOM or fixed endianness</td>
-<td>same</td>
-</tr>
-</tbody>
-</table>
-<p>For tokenization the argument is mostly about sequence length and wasted modeling capacity. UTF-16 and UTF-32 pad common characters with zero bytes, so a byte-level model would spend much of its sequence on bytes that carry no information. UTF-8 is also the dominant encoding of text on the web, so training data is almost always UTF-8 already.</p>
-<h4 id="why-bytes-at-all">Why bytes at all</h4>
-<p>If we tokenized on code points, the base vocabulary would have 150,000+ entries, most of them extremely rare, and any character not seen in training would be out of vocabulary. With bytes:</p>
-<ul>
-<li>The base vocabulary has exactly <strong>256</strong> entries.</li>
-<li><strong>Any</strong> string, in any language, including text never seen in training, can be represented. There is no out-of-vocabulary problem.</li>
-</ul>
-<p>The cost is length: a byte sequence is longer than the character sequence, and much longer than a word sequence. Chapter 2 fixes that with byte-pair encoding, which merges frequent byte sequences into single tokens.</p>
-<h3 id="13-what-goes-wrong-when-you-decode-carelessly">1.3 What goes wrong when you decode carelessly</h3>
-<p><strong>Decoding byte by byte is wrong.</strong> This function looks reasonable and works on ASCII:</p>
+<p>ASCII text is already valid UTF-8, one byte per character. A byte starting with <code>10</code> is always a continuation byte, so character boundaries can be found from anywhere in a stream. And not every byte sequence is valid: a lead byte must be followed by the right number of continuation bytes.</p>
+<p>UTF-16 and UTF-32 lose on every count that matters here. They pad common characters with zero bytes (<code>"hello"</code> is 5 bytes in UTF-8, 10 in UTF-16, 20 in UTF-32), so a byte-level model would spend much of its sequence on bytes that carry nothing, and nearly all text on the web is UTF-8 already.</p>
+<h3 id="12-why-bytes">1.2 Why bytes</h3>
+<p>Tokenizing on code points would mean a base vocabulary of 150,000+ entries, most of them vanishingly rare, with anything unseen in training out of vocabulary. Bytes give a base vocabulary of exactly 256 that can represent any string in any language. Nothing is ever out of vocabulary.</p>
+<p>The price is length. A byte sequence is longer than the character sequence and far longer than the word sequence. Byte-pair encoding (next chapter) buys that length back by merging frequent byte sequences into single tokens.</p>
+<h3 id="13-decoding-carelessly">1.3 Decoding carelessly</h3>
+<p>This looks reasonable and works on ASCII:</p>
 <pre><code class="language-python">def decode_wrong(bs: bytes) -&gt; str:
     return &quot;&quot;.join(bytes([b]).decode(&quot;utf-8&quot;) for b in bs)
 
 decode_wrong(&quot;hello&quot;.encode(&quot;utf-8&quot;))   # 'hello'
 decode_wrong(&quot;牛&quot;.encode(&quot;utf-8&quot;))      # UnicodeDecodeError
 </code></pre>
-<p>It fails on any multi-byte character, because <code>0xE7</code> alone is a lead byte with no continuation bytes. Characters are encoded as <em>groups</em> of bytes, and only the whole group decodes. The right approach is to concatenate all bytes first and decode once.</p>
-<p><strong>Not every byte sequence decodes.</strong> For example <code>b"\xc3\x28"</code> is invalid: <code>0xC3</code> announces a two-byte character, but <code>0x28</code> is not a continuation byte. Similarly <code>b"\xe7\x89"</code> is a truncated three-byte character.</p>
-<p>This matters for language models because <strong>token boundaries need not align with character boundaries</strong>. A BPE vocabulary contains arbitrary byte strings, and a model can generate a sequence of token IDs whose concatenated bytes are not valid UTF-8 (say, the first two bytes of 牛 followed by an ASCII letter). A decoder for model output therefore needs to be tolerant:</p>
-<pre><code class="language-python">b&quot;\xe7\x89&quot;.decode(&quot;utf-8&quot;, errors=&quot;replace&quot;)   # '�'  (the replacement character)
+<p>It fails on any multi-byte character, because <code>0xE7</code> on its own is a lead byte with nothing after it. Characters are encoded as <em>groups</em> of bytes and only the whole group decodes. Concatenate everything first, then decode once.</p>
+<p>Some byte sequences do not decode at all. <code>b"\xc3\x28"</code> announces a two-byte character and then breaks the promise. <code>b"\xe7\x89"</code> is a three-byte character cut short.</p>
+<p>This is not a corner case for language models, because <strong>token boundaries do not have to line up with character boundaries</strong>. A BPE vocabulary holds arbitrary byte strings, and a model can emit token IDs whose bytes together are not valid UTF-8. A decoder for model output has to tolerate that:</p>
+<pre><code class="language-python">b&quot;\xe7\x89&quot;.decode(&quot;utf-8&quot;, errors=&quot;replace&quot;)   # '�', the replacement character �
 </code></pre>
-<p>With <code>errors="replace"</code>, malformed bytes become <code>U+FFFD</code> (�) and decoding never raises. The same issue shows up when streaming generated text token by token: you may have to hold back bytes until a character is complete.</p>
 <h2 id="2-tokenization">2. Tokenization</h2>
 <p>A tokenizer maps a string to a list of integer IDs and back. The choice of tokenizer fixes the vocabulary size <span class="arithmatex">\(V\)</span> (which sets the size of the embedding and output layers) and the sequence length for a given text (which sets the cost of everything else).</p>
 <h3 id="21-the-design-space">2.1 The design space</h3>
@@ -311,11 +255,7 @@ decode_wrong(&quot;牛&quot;.encode(&quot;utf-8&quot;))      # UnicodeDecodeErro
 <li><strong>Merge 6.</strong> <code>(n, e)</code> and <code>(e, west)</code> tie at 6: <strong><code>n e</code> → <code>ne</code></strong>.</li>
 </ul>
 <p>After six merges the words are <code>(low)</code>, <code>(low, e, r)</code>, <code>(w, i, d, est)</code>, <code>(ne, west)</code>. Frequent words collapse into one or two tokens. Rare ones stay spelled out.</p>
-<p>Two observations from the example:</p>
-<ul>
-<li>Merge counts must be <strong>updated</strong> after every merge. Pairs that overlapped the merged pair lose count, and new pairs involving the new token appear.</li>
-<li>Merges build on each other: <code>est</code> is built from <code>st</code>, and <code>west</code> from <code>est</code>.</li>
-</ul>
+<p>Merges build on each other (<code>est</code> from <code>st</code>, <code>west</code> from <code>est</code>), and the counts shift after every one: pairs that overlapped the merged pair lose count, pairs involving the new token appear. That bookkeeping is the whole difficulty of making BPE fast.</p>
 <h4 id="a-minimal-implementation">A minimal implementation</h4>
 <p>This version is correct but slow. It recounts all pairs on every iteration.</p>
 <pre><code class="language-python">import regex as re
@@ -394,12 +334,7 @@ def train_bpe(text: str, vocab_size: int, special_tokens: list[str]):
 <li><strong>During training</strong>, split the corpus on special tokens <em>before</em> pre-tokenizing, and drop them. Otherwise the regex would break <code>&lt;|endoftext|&gt;</code> into pieces like <code>&lt;|</code>, <code>endoftext</code>, <code>|&gt;</code>, and merges could form across document boundaries.</li>
 <li><strong>During encoding</strong>, split the input on special tokens while <em>keeping</em> them (a capturing group in <code>re.split</code>), emit the special token&rsquo;s ID directly, and run BPE on the text in between.</li>
 </ul>
-<p>Two practical details:</p>
-<ul>
-<li>Use <code>re.escape</code> on special tokens, because <code>|</code> is a regex metacharacter.</li>
-<li>If special tokens can overlap (say <code>&lt;|endoftext|&gt;</code> and <code>&lt;|endoftext|&gt;&lt;|endoftext|&gt;</code>), sort them by length, longest first, so the longest match wins.</li>
-</ul>
-<p>The <code>&lt;|endoftext|&gt;</code> token also matters at generation time: the model learns to emit it at the end of a document, which gives the sampling loop a natural stopping condition.</p>
+<p>Two things bite here. <code>|</code> is a regex metacharacter, so special tokens need <code>re.escape</code>. And if special tokens can overlap (say <code>&lt;|endoftext|&gt;</code> and <code>&lt;|endoftext|&gt;&lt;|endoftext|&gt;</code>), they have to be sorted longest first so the longest match wins.</p>
 <h3 id="24-encoding-and-decoding-with-a-trained-vocabulary">2.4 Encoding and decoding with a trained vocabulary</h3>
 <h4 id="encoding">Encoding</h4>
 <p>Given <code>vocab</code> and <code>merges</code>:</p>
@@ -455,8 +390,8 @@ def train_bpe(text: str, vocab_size: int, special_tokens: list[str]):
 </ul>
 <p>On each merge, look up only the words containing the best pair, update those words, and adjust the counts for the affected neighbors. Everything else is untouched. This turns each merge from a pass over the whole table into work proportional to the number of affected words.</p>
 <p>Finding the maximum can stay a linear scan over <code>pair_counts</code> (often fast enough) or use a heap with lazy deletion.</p>
-<h4 id="profile-before-optimizing">Profile before optimizing</h4>
-<p>Use <code>cProfile</code>, <code>py-spy</code> or <code>scalene</code> to find where time goes. The usual finding is that pre-tokenization dominates until it is parallelized, after which the merge loop dominates until pair counts are made incremental. Debug on a small subset of the data, such as the validation file, before running on the full training set.</p>
+<h4 id="profile-first">Profile first</h4>
+<p>Guessing where the time goes is a waste of an afternoon. <code>cProfile</code>, <code>py-spy</code> or <code>scalene</code> will show that pre-tokenization dominates until it is parallelized, and then the merge loop dominates until the pair counts are incremental. Debug on the validation file, not the full training set.</p>
 <h4 id="streaming-encoding">Streaming encoding</h4>
 <p>Encoding a multi-gigabyte file should not load it into memory. An <code>encode_iterable</code> function takes an iterable of strings (for example an open file handle, which yields lines) and lazily yields token IDs:</p>
 <pre><code class="language-python">def encode_iterable(self, iterable):
@@ -475,13 +410,8 @@ def train_bpe(text: str, vocab_size: int, special_tokens: list[str]):
 <li><strong>Larger <span class="arithmatex">\(V\)</span></strong>: shorter sequences (more context fits in a fixed window, less compute per byte), but bigger embedding and output matrices (<span class="arithmatex">\(2Vd\)</span> parameters without weight tying), a more expensive softmax, and more rare tokens that receive few gradient updates.</li>
 <li><strong>Smaller <span class="arithmatex">\(V\)</span></strong>: the reverse. Longer sequences, smaller tables, every token well trained.</li>
 </ul>
-<p>Other things to keep in mind:</p>
-<ul>
-<li><strong>Domain mismatch.</strong> A tokenizer trained on one corpus compresses another corpus worse. A vocabulary learned from simple children&rsquo;s stories will split much of general web text into many small pieces.</li>
-<li><strong>Throughput.</strong> Measure encoding speed in bytes per second. It tells you how long tokenizing a large corpus will take, and it is often the bottleneck in data preparation.</li>
-<li><strong>Losses are not comparable across tokenizers.</strong> Per-token cross-entropy depends on what a token is. Compare models with different tokenizers in bits per byte (chapter 3).</li>
-<li><strong>Longest tokens are informative.</strong> Looking at the longest entries in a trained vocabulary is a quick sanity check: they should be recognizable frequent words or phrases from the corpus, usually with a leading space.</li>
-</ul>
+<p>A tokenizer is also tied to its training corpus. One trained on children&rsquo;s stories will shred general web text into small pieces and compress it badly. And because per-token cross-entropy depends on what a token is, losses from models with different tokenizers cannot be compared directly (chapter 3 has the fix: bits per byte).</p>
+<p>A quick sanity check on any trained vocabulary is to print its longest tokens. They should be recognizable frequent words or phrases from the corpus, usually with a leading space.</p>
 <h2 id="3-language-modeling-basics">3. Language modeling basics</h2>
 <h3 id="31-autoregressive-factorization">3.1 Autoregressive factorization</h3>
 <p>A language model assigns a probability to a sequence of tokens <span class="arithmatex">\(x_1, \dots, x_T\)</span>. By the chain rule of probability, any joint distribution factors exactly as</p>
@@ -742,21 +672,13 @@ query 3   ✓  ✓  ✓  ✓
 <pre><code class="language-python">mask = torch.tril(torch.ones(T, T, dtype=torch.bool))
 </code></pre>
 <p>This is what makes parallel training possible. With the mask, the output at position <span class="arithmatex">\(t\)</span> depends only on tokens <span class="arithmatex">\(1..t\)</span>, so a single forward pass over a length-<span class="arithmatex">\(T\)</span> sequence produces <span class="arithmatex">\(T\)</span> valid next-token predictions with no information leaking from the future. It also makes training consistent with generation, where future tokens do not exist yet.</p>
-<p>A useful test: change a token at position <span class="arithmatex">\(j\)</span> and check that outputs at positions before <span class="arithmatex">\(j\)</span> are unchanged.</p>
+<p>The test I trust for this: change the token at position <span class="arithmatex">\(j\)</span> and check that every output before <span class="arithmatex">\(j\)</span> is bit-for-bit unchanged.</p>
 <h3 id="47-multi-head-self-attention">4.7 Multi-head self-attention</h3>
 <p>One attention operation gives each position a single distribution over the others. <strong>Multi-head</strong> attention runs <span class="arithmatex">\(h\)</span> attention operations in parallel, each in its own lower-dimensional subspace, so different heads can attend to different things (syntax, coreference, the previous token, and so on).</p>
 <p>In <strong>self</strong>-attention, queries, keys and values all come from the same sequence <span class="arithmatex">\(x \in \mathbb{R}^{T \times d}\)</span>:</p>
 <div class="arithmatex">\[\text{MultiHead}(x) = W_O \,\big[\text{head}_1; \dots; \text{head}_h\big], \qquad \text{head}_i = \text{Attention}(Q_i, K_i, V_i).\]</div>
 <p>With <span class="arithmatex">\(d_k = d_v = d/h\)</span>, the per-head projections can be stored as single <span class="arithmatex">\(d \times d\)</span> matrices <span class="arithmatex">\(W_Q, W_K, W_V\)</span> whose outputs are split into <span class="arithmatex">\(h\)</span> chunks. The total cost is about the same as one full-width head.</p>
-<p>Implementation recipe:</p>
-<ol>
-<li>Project: <code>q, k, v = W_Q x, W_K x, W_V x</code>, each <code>(B, T, d)</code>.</li>
-<li>Split heads: reshape to <code>(B, h, T, d/h)</code>. The head dimension is now a batch dimension.</li>
-<li>Apply RoPE to <code>q</code> and <code>k</code> (section 4.9).</li>
-<li>Run scaled dot-product attention with the causal mask. All heads run in one batched call.</li>
-<li>Merge heads: reshape back to <code>(B, T, d)</code>.</li>
-<li>Apply the output projection <span class="arithmatex">\(W_O\)</span>.</li>
-</ol>
+<p>The trick in the implementation is that after splitting, the head axis is just another batch dimension, so all heads go through one batched attention call. RoPE (section 4.9) is applied to the queries and keys after the split.</p>
 <pre><code class="language-python">class MultiHeadSelfAttention(nn.Module):
     def __init__(self, d_model, num_heads, rope=None):
         super().__init__()
@@ -832,14 +754,9 @@ query 3   ✓  ✓  ✓  ✓
 <p>For even dimension <span class="arithmatex">\(d\)</span>, split the vector into <span class="arithmatex">\(d/2\)</span> consecutive pairs and rotate pair <span class="arithmatex">\(k\)</span> (0-indexed) at position <span class="arithmatex">\(i\)</span> by the angle</p>
 <div class="arithmatex">\[\theta_{i,k} = \frac{i}{\Theta^{2k/d}}, \qquad k = 0, 1, \dots, \tfrac{d}{2} - 1, \qquad \Theta = 10{,}000.\]</div>
 <p>The full rotation matrix <span class="arithmatex">\(R^i\)</span> is block-diagonal, with one <span class="arithmatex">\(2 \times 2\)</span> rotation per pair. The frequencies form a geometric series, as in sinusoidal embeddings: the first pairs rotate quickly and resolve nearby positions, the last pairs rotate slowly and resolve distant ones. Together they act like the hands of a clock running at different speeds.</p>
-<h4 id="properties">Properties</h4>
-<ul>
-<li><strong>No learned parameters.</strong> The sines and cosines are fixed and can be precomputed for all positions up to the maximum sequence length.</li>
-<li><strong>Applied to queries and keys only</strong>, never to values, and applied in <strong>every</strong> attention layer. Nothing is added to the token embeddings.</li>
-<li><strong>Applied per head</strong>, on vectors of dimension <span class="arithmatex">\(d_k = d/h\)</span>. The head dimension is treated as a batch dimension, and all heads use the same rotation.</li>
-<li><strong>Norm-preserving</strong>, since rotations are orthogonal.</li>
-<li>One precomputed table can be shared by all layers.</li>
-</ul>
+<h4 id="where-it-goes">Where it goes</h4>
+<p>RoPE has no learned parameters. The sines and cosines are fixed, precomputed once for every position up to the maximum sequence length, and shared by all layers.</p>
+<p>It is applied to queries and keys only, never to values, and in every attention layer. Nothing is added to the token embeddings. The rotation acts on per-head vectors of dimension <span class="arithmatex">\(d_k = d/h\)</span>, the same rotation for every head. Since rotations are orthogonal, vector norms are untouched.</p>
 <h4 id="efficient-implementation">Efficient implementation</h4>
 <p>Never build the <span class="arithmatex">\(d \times d\)</span> matrix. For each pair <span class="arithmatex">\((x_1, x_2)\)</span> with angle <span class="arithmatex">\(\phi\)</span>:</p>
 <div class="arithmatex">\[x_1' = x_1 \cos\phi - x_2 \sin\phi, \qquad x_2' = x_1 \sin\phi + x_2 \cos\phi.\]</div>
@@ -880,12 +797,8 @@ query 3   ✓  ✓  ✓  ✓
 </code></pre>
 <p>The input and output have the same shape <code>(B, T, d)</code>, so blocks stack freely.</p>
 <h4 id="the-residual-stream-view">The residual stream view</h4>
-<p>A helpful way to read this architecture: each position carries a <span class="arithmatex">\(d\)</span>-dimensional vector, the <strong>residual stream</strong>, from the embedding layer to the output. No layer replaces it. Each sublayer <em>reads</em> from the stream (through a norm), computes something, and <em>adds</em> its result back.</p>
-<ul>
-<li><strong>Attention</strong> is the only operation that moves information <strong>between positions</strong>.</li>
-<li><strong>The FFN</strong> works on each position <strong>independently</strong>, transforming what attention gathered.</li>
-<li><strong>The identity path</strong> means gradients reach every layer directly, and each layer only has to learn a correction to the running representation.</li>
-</ul>
+<p>The picture I find most useful: each position carries a <span class="arithmatex">\(d\)</span>-dimensional vector, the <strong>residual stream</strong>, from the embedding layer to the output. No layer replaces it. Each sublayer <em>reads</em> from the stream through a norm, computes something, and <em>adds</em> its result back.</p>
+<p>Attention is the only operation that moves information between positions. The FFN works on each position alone, transforming what attention gathered. And because the identity path is never interrupted, gradients reach every layer directly and each layer only has to learn a correction to the running representation.</p>
 <h3 id="52-the-decoder-only-lm-end-to-end">5.2 The decoder-only LM end to end</h3>
 <pre><code>token IDs (B, T)
    │  Embedding                      (B, T, d)
@@ -914,13 +827,8 @@ logits
             x = layer(x)
         return self.lm_head(self.ln_final(x))
 </code></pre>
-<p>Points worth noticing:</p>
-<ul>
-<li>The model returns <strong>logits</strong>. Softmax is applied in the loss (in log-space) or at sampling time, never inside the model.</li>
-<li>The <strong>context length</strong> is the maximum <span class="arithmatex">\(T\)</span> the model handles. With RoPE it only sets the size of the precomputed sin/cos tables. Shorter sequences work unchanged.</li>
-<li>&ldquo;Decoder-only&rdquo; is a historical name. The original Transformer had an encoder and a decoder with cross-attention between them. A decoder-only model is that decoder with the cross-attention removed: a stack of causally masked self-attention blocks.</li>
-<li>There is <strong>no dropout</strong> here. Large-scale pretraining usually sees each token about once, so overfitting is not the main concern, and many modern LLMs train without it.</li>
-</ul>
+<p>The model returns <strong>logits</strong>. Softmax belongs to the loss (in log-space) or to sampling, never to the model itself. The context length is just the largest <span class="arithmatex">\(T\)</span> the model handles, and with RoPE all it sets is the size of the sin/cos tables.</p>
+<p>&ldquo;Decoder-only&rdquo; is a historical name. The original Transformer had an encoder and a decoder joined by cross-attention, and this is that decoder with the cross-attention removed. There is also no dropout: large-scale pretraining sees each token about once, so overfitting is not the main worry.</p>
 <h4 id="the-hyperparameters">The hyperparameters</h4>
 <table>
 <thead>
@@ -975,7 +883,7 @@ logits
 <p><strong>Weight tying</strong> (Press and Wolf, 2017) uses the same matrix for both. It saves <span class="arithmatex">\(Vd\)</span> parameters, a large share of a small model, and is motivated by the idea that the input and output representations of a token should live in the same space. GPT-2 ties its weights. Many recent large models do not, and the model in these notes keeps the two matrices separate.</p>
 <p>If you do tie, initialization needs care: an embedding initialized with standard deviation 1 makes for very large initial logits when reused as the output head.</p>
 <h3 id="54-resource-accounting">5.4 Resource accounting</h3>
-<p>Knowing where parameters, compute and memory go is what lets you predict whether a model fits on your hardware and how long it will take to train.</p>
+<p>Counting parameters, FLOPs and memory by hand is tedious exactly once. After that you can tell from a config whether a model will fit on your hardware and roughly how long it will train.</p>
 <h4 id="parameters">Parameters</h4>
 <table>
 <thead>
@@ -1098,9 +1006,9 @@ logits
 </tr>
 </tbody>
 </table>
-<p>What this shows:</p>
+<p>Reading the table:</p>
 <ul>
-<li><strong>At typical context lengths the FFN dominates</strong>, followed by the attention projections. The famous quadratic term is a minority.</li>
+<li><strong>At typical context lengths the FFN dominates</strong>, followed by the attention projections. The famous quadratic term is a minority, which surprised me the first time I added it up.</li>
 <li><strong>The quadratic term takes over for long contexts.</strong> The linear terms grow with <span class="arithmatex">\(T\)</span> and the attention-matrix terms with <span class="arithmatex">\(T^2\)</span>. They are equal when <span class="arithmatex">\(4T^2 d = 8Td^2 + 6Td\,d_\text{ff}\)</span>, that is at <span class="arithmatex">\(T = 2d + 1.5\,d_\text{ff}\)</span>. For this model that is <span class="arithmatex">\(T = 12{,}800\)</span>.</li>
 <li><strong>Scaling the model up</strong> shrinks the share of the LM head, since blocks scale as <span class="arithmatex">\(L d^2\)</span> and the head as <span class="arithmatex">\(dV\)</span>. In small models the head and embeddings are a large fraction of both parameters and compute.</li>
 <li>Roughly, the forward pass costs about <strong><span class="arithmatex">\(2 \times\)</span> (non-embedding parameters) FLOPs per token</strong>, since every weight takes part in one multiply-add per token. The backward pass costs about twice the forward pass, so a training step is about <span class="arithmatex">\(6 \times\)</span> parameters per token.</li>
@@ -1265,24 +1173,12 @@ v &amp;\leftarrow \beta_2 v + (1 - \beta_2)\, g^2 \\
         for g in grads:
             g.mul_(max_norm / (total_norm + eps))
 </code></pre>
-<p>Details that matter:</p>
-<ul>
-<li>The norm is <strong>global</strong>: one number for the whole model, not per tensor. Scaling everything by the same factor preserves the gradient&rsquo;s direction and changes only its length.</li>
-<li>Clipping happens <strong>after</strong> <code>loss.backward()</code> and <strong>before</strong> <code>optimizer.step()</code>.</li>
-<li>A common threshold is <span class="arithmatex">\(M = 1.0\)</span>.</li>
-<li>The pre-clipping gradient norm is worth logging. A healthy run has a fairly stable norm, and spikes often precede divergence.</li>
-</ul>
+<p>The norm is <strong>global</strong>: one number for the whole model, not one per tensor. Scaling every gradient by the same factor keeps the direction and changes only the length, which per-tensor clipping would not. It goes after <code>loss.backward()</code> and before <code>optimizer.step()</code>, and <span class="arithmatex">\(M = 1.0\)</span> is a common threshold.</p>
+<p>Log the norm before clipping. A healthy run has a fairly stable gradient norm, and spikes tend to show up before the loss does anything visible.</p>
 <h3 id="66-how-an-optimizer-is-structured-in-pytorch">6.6 How an optimizer is structured in PyTorch</h3>
-<p>A PyTorch optimizer subclasses <code>torch.optim.Optimizer</code>. The pieces:</p>
-<ul>
-<li><strong><code>__init__(params, ...)</code></strong> passes the parameters and a dict of default hyperparameters to the base class.</li>
-<li><strong><code>self.param_groups</code></strong> is a list of dicts, each with a <code>"params"</code> list and its own hyperparameters. Groups allow different settings for different parameters, for example no weight decay on gains.</li>
-<li><strong><code>self.state[p]</code></strong> is a per-parameter dict for whatever the optimizer needs to remember across steps (step count, moments).</li>
-<li><strong><code>step()</code></strong> reads <code>p.grad</code> for each parameter and updates <code>p.data</code> in place. Updates run under <code>torch.no_grad()</code>, since they are not part of the computation graph.</li>
-<li><strong><code>zero_grad()</code></strong> clears gradients. PyTorch <em>accumulates</em> gradients across <code>backward()</code> calls, so forgetting this adds each new gradient to the old ones.</li>
-<li><strong><code>state_dict()</code> / <code>load_state_dict()</code></strong> serialize the optimizer state for checkpointing (chapter 7).</li>
-</ul>
-<p>The canonical training step:</p>
+<p>A PyTorch optimizer subclasses <code>torch.optim.Optimizer</code>, and the AdamW above uses every part of the interface. Hyperparameters live in <code>self.param_groups</code>, a list of dicts, so that different parameters can get different settings (no weight decay on gains, say). Anything remembered across steps, here the step count and both moments, lives in <code>self.state[p]</code>. <code>step()</code> reads each <code>p.grad</code> and updates the parameter in place under <code>torch.no_grad()</code>.</p>
+<p>The one that catches everybody is <code>zero_grad()</code>. PyTorch <em>accumulates</em> gradients across <code>backward()</code> calls, so forgetting it silently adds each new gradient to the old ones.</p>
+<p>The training step, in order:</p>
 <pre><code class="language-python">optimizer.zero_grad()
 loss = cross_entropy(model(x), y)
 loss.backward()
@@ -1309,12 +1205,8 @@ def get_batch(data, batch_size, context_length, device):
     y = torch.from_numpy(y.astype(np.int64)).to(device)
     return x, y
 </code></pre>
-<p>Notes:</p>
-<ul>
-<li>The largest valid start is <code>len(data) - context_length - 1</code>, so that the target window still fits. <code>np.random.randint</code>&rsquo;s upper bound is exclusive, which gives exactly that.</li>
-<li>IDs are stored compactly (for example <code>uint16</code>) and cast to <code>int64</code> only for the batch, since embedding lookups expect 64-bit indices.</li>
-<li>Sampling random windows is simpler than iterating in epochs, and with a large corpus the difference is negligible. Each step is an independent random sample of the data.</li>
-</ul>
+<p>The off-by-one to watch: the largest valid start is <code>len(data) - context_length - 1</code>, so that the target window still fits. <code>np.random.randint</code> excludes its upper bound, which gives exactly that.</p>
+<p>IDs sit on disk as <code>uint16</code> and are cast to <code>int64</code> only for the batch, since embedding lookups want 64-bit indices. And there are no epochs. Each step is an independent random sample, which is simpler, and with a large corpus the difference is nothing.</p>
 <h4 id="memory-mapped-arrays">Memory-mapped arrays</h4>
 <p>A tokenized corpus may be larger than RAM. A <strong>memory map</strong> makes a file on disk look like an array without loading it: the operating system pages in only the parts that are accessed.</p>
 <pre><code class="language-python">data = np.memmap(&quot;train_tokens.bin&quot;, dtype=np.uint16, mode=&quot;r&quot;)
@@ -1345,12 +1237,7 @@ def load_checkpoint(src, model, optimizer):
     return ckpt[&quot;iteration&quot;]
 </code></pre>
 <p>Why the optimizer state matters: resuming with fresh moments means the first updates after the restart use poorly estimated statistics, which shows up as a bump in the loss curve.</p>
-<p>Good habits:</p>
-<ul>
-<li>Save the <strong>model configuration</strong> (and the tokenizer path) alongside the weights, so a checkpoint can be loaded without guessing hyperparameters.</li>
-<li>Save periodically, and keep the best checkpoint by validation loss as well as the latest.</li>
-<li>Pass <code>map_location</code> to <code>torch.load</code> when loading on a different device from the one that saved.</li>
-</ul>
+<p>Save the model configuration and the tokenizer path next to the weights too. A checkpoint that needs you to remember its hyperparameters is half a checkpoint.</p>
 <h3 id="73-the-training-loop">7.3 The training loop</h3>
 <pre><code class="language-python">model = TransformerLM(**model_config).to(device)
 optimizer = AdamW(model.parameters(), lr=lr_max, betas=(0.9, 0.95), weight_decay=0.01)
@@ -1384,13 +1271,8 @@ def estimate_loss(model, data, num_batches=20):
     model.train()
     return sum(losses) / len(losses)
 </code></pre>
-<h4 id="make-everything-configurable-and-logged">Make everything configurable and logged</h4>
-<p>Experiments are only useful if they can be reproduced and compared.</p>
-<ul>
-<li>Drive the script from a config file or command-line arguments. Never edit constants in the code between runs.</li>
-<li>Log training loss, validation loss, learning rate and gradient norm against both <strong>step count</strong> and <strong>wall-clock time</strong>. An experiment tracker such as Weights &amp; Biases makes comparing runs much easier.</li>
-<li>Record the full configuration and the random seed with every run.</li>
-</ul>
+<h4 id="configuration-and-logging">Configuration and logging</h4>
+<p>Drive the script from a config file or command-line arguments, and never edit constants in the code between runs. Log training loss, validation loss, learning rate and gradient norm against both step count and wall-clock time, and store the full configuration and seed with every run. An experiment that cannot be reproduced or compared was not worth the compute.</p>
 <h4 id="reading-loss-curves">Reading loss curves</h4>
 <table>
 <thead>
@@ -1427,15 +1309,7 @@ def estimate_loss(model, data, num_batches=20):
 </tbody>
 </table>
 <h4 id="debugging-order">Debugging order</h4>
-<p>Before a long run:</p>
-<ol>
-<li><strong>Check shapes and the initial loss.</strong> It should be about <span class="arithmatex">\(\ln V\)</span>.</li>
-<li><strong>Overfit a single batch.</strong> Train on one fixed batch for a few hundred steps. The loss should fall close to zero. If it does not, the model or optimizer has a bug, and no amount of data will help.</li>
-<li><strong>Run a small configuration</strong> for a few minutes and confirm that validation loss decreases and samples start to look like language.</li>
-<li>Only then launch the full run.</li>
-</ol>
-<h4 id="speed">Speed</h4>
-<p>The same code can be several times faster with a few changes: run on a GPU (<code>cuda</code>) or Apple Silicon (<code>mps</code>), compile the model with <code>torch.compile</code>, allow lower-precision matrix multiplication with <code>torch.set_float32_matmul_precision("high")</code>, and use mixed precision where supported. Measure tokens per second so that improvements are visible.</p>
+<p>Before any long run I want three things to be true. The initial loss is about <span class="arithmatex">\(\ln V\)</span>. The model can overfit a single fixed batch, driving the loss close to zero in a few hundred steps (if it cannot, there is a bug in the model or the optimizer, and no amount of data will fix it). And a small configuration run for a few minutes shows validation loss falling and samples starting to look like language.</p>
 <h3 id="74-hyperparameter-sensitivity">7.4 Hyperparameter sensitivity</h3>
 <h4 id="a-reference-configuration">A reference configuration</h4>
 <p>A good small-scale setup, the one CS336 uses for TinyStories:</p>
@@ -1500,15 +1374,7 @@ def estimate_loss(model, data, num_batches=20):
 <li>On a GPU, larger batches cost little extra time per step until memory or compute saturates, so throughput (tokens per second) improves with batch size up to the hardware limit.</li>
 </ul>
 <p>So tune batch size and learning rate together, retuning the learning rate for each batch size, and compare at equal token budgets and by wall-clock time.</p>
-<h4 id="other-knobs-roughly-in-order-of-importance">Other knobs, roughly in order of importance</h4>
-<ol>
-<li>Peak learning rate.</li>
-<li>Batch size, with the learning rate retuned.</li>
-<li>Warmup length and schedule shape.</li>
-<li>Weight decay and <span class="arithmatex">\(\beta_2\)</span>.</li>
-<li>Model shape: at a fixed parameter count, depth versus width, and number of heads.</li>
-</ol>
-<p>Change one thing at a time, and keep a log of what was tried and what happened.</p>
+<p>After those two come warmup length, weight decay and <span class="arithmatex">\(\beta_2\)</span>, and they matter a good deal less. Change one thing at a time and write down what happened.</p>
 <h2 id="8-text-generation">8. Text generation</h2>
 <p>A trained language model gives a distribution over the next token. Generating text means using that distribution repeatedly. This procedure is called <strong>decoding</strong>.</p>
 <h3 id="81-autoregressive-decoding">8.1 Autoregressive decoding</h3>
@@ -1519,13 +1385,7 @@ def estimate_loss(model, data, num_batches=20):
 <li>Append the token to the sequence.</li>
 <li>Repeat until the model produces <code>&lt;|endoftext|&gt;</code> or a maximum length is reached.</li>
 </ol>
-<p>Details:</p>
-<ul>
-<li>The model outputs logits for every position, but only the last one is new. Earlier positions predict tokens that are already known.</li>
-<li>If the sequence grows beyond the model&rsquo;s context length, feed only the most recent <code>context_length</code> tokens.</li>
-<li><code>&lt;|endoftext|&gt;</code> is how the model signals that a document is finished. It learned this because every training document ends with that token.</li>
-<li>Run under <code>torch.no_grad()</code> and in eval mode.</li>
-</ul>
+<p>Only the last position&rsquo;s logits are new. The earlier ones predict tokens that are already known. If the sequence outgrows the context length, feed the most recent <code>context_length</code> tokens. And the model knows to stop with <code>&lt;|endoftext|&gt;</code> for the plain reason that every training document ended with it.</p>
 <p>This simple loop recomputes the whole sequence at every step, costing <span class="arithmatex">\(O(T^2)\)</span> token-evaluations for <span class="arithmatex">\(T\)</span> generated tokens. Production systems use a <strong>KV cache</strong>: thanks to the causal mask, the keys and values of earlier positions never change, so they can be stored and only the new token needs processing.</p>
 <h4 id="how-to-pick-the-token">How to pick the token</h4>
 <ul>
@@ -1651,58 +1511,22 @@ def generate(model, ids, max_new_tokens, context_length,
 </code></pre>
 <p>The condition <code>cum - sorted_p &gt;= top_p</code> compares the mass <em>before</em> each token with <span class="arithmatex">\(p\)</span>. This keeps the token that crosses the threshold, and always keeps at least the top token.</p>
 <h4 id="choosing-settings">Choosing settings</h4>
-<ul>
-<li>Low temperature with small <span class="arithmatex">\(p\)</span>: safe, repetitive, good for factual or structured output.</li>
-<li>Temperature near 1 with <span class="arithmatex">\(p\)</span> near 1: creative, less reliable.</li>
-<li>When generated text is bad, look at samples at several settings before blaming the model. Conversely, no decoding setting fixes an undertrained model.</li>
-</ul>
-<p>Sample quality is also a useful qualitative check during training, alongside the loss: a small model trained on simple stories should produce grammatical, mostly coherent stories, with characters and events that persist across sentences.</p>
+<p>Low temperature with a small <span class="arithmatex">\(p\)</span> is safe and repetitive. Temperature and <span class="arithmatex">\(p\)</span> near 1 is creative and less reliable. When samples are bad, try a few settings before blaming the model, but no decoding setting rescues an undertrained one.</p>
 <h2 id="9-what-the-design-choices-buy-you">9. What the design choices buy you</h2>
-<p>The architecture in these notes differs from the 2017 Transformer in several ways. The way to find out whether a design choice matters is an <strong>ablation</strong>: remove or change one component, keep everything else fixed, and compare learning curves.</p>
-<p>Ground rules for a fair ablation:</p>
-<ul>
-<li>Change <strong>one</strong> thing at a time.</li>
-<li>Hold the token budget, model size and data fixed.</li>
-<li><strong>Retune the learning rate</strong> for each variant. A variant that fails at the baseline&rsquo;s learning rate may be fine at a lower one, and the fair comparison is best against best.</li>
-<li>Compare validation loss against both steps and wall-clock time.</li>
-</ul>
-<p>The results below are the typical qualitative outcomes at small scale. Exact numbers depend on the setup, so treat them as predictions to check with your own runs.</p>
+<p>The architecture in these notes differs from the 2017 Transformer in half a dozen ways. The way to find out whether any one of them matters is an <strong>ablation</strong>: change one component, hold everything else fixed, and compare learning curves.</p>
+<p>The part people skip is retuning the learning rate for each variant. A variant that fails at the baseline&rsquo;s learning rate may be fine at a lower one, and the fair comparison is best against best. Token budget, model size and data stay fixed.</p>
+<p>What follows is what these ablations typically show at small scale. Exact numbers depend on the setup, so read them as predictions to check, not results.</p>
 <h3 id="91-ablations">9.1 Ablations</h3>
-<h4 id="removing-normalization">Removing normalization</h4>
-<p>Delete every RMSNorm from the blocks.</p>
-<ul>
-<li><strong>Expectation:</strong> at the learning rate that was best with normalization, training becomes unstable or diverges. Without normalization, the scale of the residual stream is unconstrained and grows with depth, so activations and gradients can blow up.</li>
-<li>At a <strong>lower learning rate</strong> the model usually trains, but more slowly and to a worse final loss.</li>
-<li><strong>Takeaway:</strong> normalization is mainly an <em>optimization</em> aid. It keeps activations at a predictable scale, which is what allows large learning rates.</li>
-</ul>
-<h4 id="pre-norm-versus-post-norm_1">Pre-norm versus post-norm</h4>
-<p>Move the norm from the sublayer input to after the residual addition:</p>
+<p><strong>No normalization.</strong> Delete every RMSNorm from the blocks and the learning rate that was best before now diverges. Nothing constrains the scale of the residual stream any more, so it grows with depth and takes the gradients with it. Drop the learning rate and the model usually trains, but slower and to a worse loss. I read this as normalization being an optimization aid first: its job is to keep activations at a predictable scale, and that is what makes large learning rates safe.</p>
+<p><strong>Post-norm.</strong> Move the norm to after the residual addition:</p>
 <div class="arithmatex">\[z = \text{RMSNorm}\big(x + \text{Attn}(x)\big), \qquad y = \text{RMSNorm}\big(z + \text{FFN}(z)\big).\]</div>
-<ul>
-<li><strong>Expectation:</strong> with only a few layers, post-norm often trains to a similar loss. The differences are small and show up mostly as greater sensitivity to learning rate and warmup.</li>
-<li>The gap widens with <strong>depth</strong>. Post-norm puts a normalization on the residual path in every layer, which hampers gradient flow through deep stacks. Pre-norm keeps the identity path clean.</li>
-<li><strong>Takeaway:</strong> pre-norm buys robustness and scalability more than raw quality in shallow models. This is why it became the default as models got deeper.</li>
-</ul>
-<h4 id="removing-position-information">Removing position information</h4>
-<p>Drop RoPE and add nothing in its place.</p>
-<ul>
-<li><strong>Expectation:</strong> the model still learns, and ends at a somewhat worse loss.</li>
-<li>This is less catastrophic than it sounds, because of the causal mask. A bidirectional model without positions would see a bag of tokens. A causal model&rsquo;s position <span class="arithmatex">\(t\)</span> attends over exactly <span class="arithmatex">\(t\)</span> tokens, which breaks the symmetry, and the network can learn to recover positional information from it.</li>
-<li><strong>Takeaway:</strong> explicit relative-position information helps, but causal attention is not position-blind without it.</li>
-</ul>
-<h4 id="swiglu-versus-a-plain-silu-ffn">SwiGLU versus a plain SiLU FFN</h4>
-<p>Replace the gated FFN with <span class="arithmatex">\(W_2\, \text{SiLU}(W_1 x)\)</span>. To keep the parameter count matched, set <span class="arithmatex">\(d_\text{ff} = 4d\)</span> for the two-matrix version against <span class="arithmatex">\(\frac{8}{3}d\)</span> for SwiGLU.</p>
-<ul>
-<li><strong>Expectation:</strong> a small difference, usually in favor of SwiGLU.</li>
-<li><strong>Takeaway:</strong> gating is a modest, consistent improvement. Matching parameters is essential here, since otherwise the comparison measures model size.</li>
-</ul>
-<h4 id="the-general-lesson">The general lesson</h4>
-<p>At small scale most of these choices make modest differences, and learning-rate tuning often matters more than any one of them. Their value shows at scale: deeper models, longer training, and less room for per-run tuning. Small ablations are still worth running, because they build the intuition and the experimental habits that large runs depend on.</p>
+<p>With only a few layers this often lands close to pre-norm, and the difference shows up mostly as more sensitivity to learning rate and warmup. The gap widens with depth, because post-norm puts a normalization on the residual path of every layer. Pre-norm buys robustness more than raw quality, which is why it became the default once models got deep.</p>
+<p><strong>No position information.</strong> Drop RoPE and add nothing. The model still learns, to a somewhat worse loss, which is less of a disaster than you would guess. A bidirectional model without positions sees a bag of tokens. A causal model does not: position <span class="arithmatex">\(t\)</span> attends over exactly <span class="arithmatex">\(t\)</span> tokens, the symmetry is broken, and the network can recover positional information from that.</p>
+<p><strong>SiLU in place of SwiGLU.</strong> Replace the gated FFN with <span class="arithmatex">\(W_2\, \text{SiLU}(W_1 x)\)</span>, and set <span class="arithmatex">\(d_\text{ff} = 4d\)</span> so the parameter count matches SwiGLU at <span class="arithmatex">\(\frac{8}{3}d\)</span>. Skip the matching and the experiment measures model size. Done properly, the difference is small and usually favors SwiGLU.</p>
+<p>None of these is dramatic at small scale, and tuning the learning rate often matters more than any of them. They earn their place at scale, with deeper models, longer runs and less room to tune each one.</p>
 <h3 id="92-small-clean-data-versus-large-messy-data">9.2 Small clean data versus large messy data</h3>
-<p>Two datasets illustrate how much the data matters.</p>
-<p><strong>TinyStories</strong> (Eldan and Li, 2023) is a synthetic corpus of short stories written with a vocabulary a young child would understand. The language is simple and the distribution is narrow.</p>
-<p><strong>OpenWebText</strong> (Gokaslan et al., 2019) is an open recreation of the web text GPT-2 was trained on: news, blogs, forums, code snippets, on every topic.</p>
-<p>Train the same architecture with the same compute on both and the outcomes differ sharply:</p>
+<p><strong>TinyStories</strong> (Eldan and Li, 2023) is a synthetic corpus of short stories in the vocabulary of a young child. <strong>OpenWebText</strong> (Gokaslan et al., 2019) is an open recreation of GPT-2&rsquo;s training data: news, blogs, forums and code on every topic.</p>
+<p>Train the same architecture with the same compute on both and the results look nothing alike:</p>
 <table>
 <thead>
 <tr>
@@ -1729,27 +1553,8 @@ def generate(model, ids, max_new_tokens, context_length,
 </tr>
 </tbody>
 </table>
-<p>Why:</p>
-<ul>
-<li><strong>Entropy of the data.</strong> Web text is far less predictable than children&rsquo;s stories. Even a perfect model would have a higher loss on it.</li>
-<li><strong>Capacity and compute.</strong> A model with tens of millions of parameters can more or less master TinyStories. The same model on web text is badly undersized, and the budget is orders of magnitude short of what GPT-2-scale training used.</li>
-<li><strong>Vocabulary.</strong> A larger vocabulary makes each individual prediction harder, since it is a choice among more options.</li>
-</ul>
-<p>Two cautions that follow:</p>
-<ul>
-<li><strong>Losses are not comparable across datasets or tokenizers.</strong> A loss of 1.5 on TinyStories and 4 on OpenWebText do not mean the second model is &ldquo;worse&rdquo; in any absolute sense. Compare models on the same data with the same tokenizer, or use bits per byte.</li>
-<li><strong>Sample quality tracks the difficulty of the distribution.</strong> The TinyStories result shows that small models can produce coherent language when the distribution is narrow enough. Coherence on open-domain text needs far more parameters, data and compute.</li>
-</ul>
-<h4 id="beyond-the-baseline">Beyond the baseline</h4>
-<p>Once the baseline works, common things to try within a fixed compute budget:</p>
-<ul>
-<li>Tie the embedding and output weights.</li>
-<li>Adjust depth versus width, and the number of heads.</li>
-<li>Tune <span class="arithmatex">\(\beta_2\)</span>, weight decay, warmup and the peak learning rate.</li>
-<li>Use mixed precision and <code>torch.compile</code> to process more tokens in the same time.</li>
-<li>Trade batch size against the number of steps.</li>
-</ul>
-<p>When the budget is wall-clock time, throughput improvements are often worth more than architectural ones: a model that sees twice as many tokens usually beats a cleverer model that sees half as many.</p>
+<p>Three things drive this. Web text is far less predictable than children&rsquo;s stories, so even a perfect model would have a higher loss. A model with tens of millions of parameters can more or less master TinyStories, while on web text it is badly undersized and orders of magnitude short of GPT-2&rsquo;s training budget. And a larger vocabulary makes each prediction a choice among more options.</p>
+<p>So a loss of 1.5 on one dataset and 4 on the other says nothing about which model is &ldquo;better&rdquo;. Losses compare only on the same data with the same tokenizer (or in bits per byte). What TinyStories does show is that a small model can produce coherent language when the distribution is narrow enough. Coherence on open-domain text is a question of scale.</p>
 <h3 id="93-the-2017-transformer-versus-a-modern-llm">9.3 The 2017 Transformer versus a modern LLM</h3>
 <table>
 <thead>
@@ -1817,7 +1622,7 @@ def generate(model, ids, max_new_tokens, context_length,
 </tr>
 </tbody>
 </table>
-<p>The core idea, stacked self-attention and feed-forward layers on a residual stream, is unchanged. Nearly everything around it has been simplified or replaced, and most of the replacements point the same way: fewer parameters that do not earn their keep, cleaner gradient flow, and better behavior at large depth and long context.</p>
+<p>Stacked self-attention and feed-forward layers on a residual stream: that part has not changed. Nearly everything around it has been simplified or replaced, and the replacements mostly point the same way, toward cleaner gradient flow and better behavior at depth.</p>
 <h2 id="appendix">Appendix</h2>
 <h3 id="a-tensor-shape-cheat-sheet">A. Tensor shape cheat sheet</h3>
 <p><span class="arithmatex">\(B\)</span> batch, <span class="arithmatex">\(T\)</span> sequence length, <span class="arithmatex">\(d\)</span> model width, <span class="arithmatex">\(h\)</span> heads, <span class="arithmatex">\(d_k = d/h\)</span>, <span class="arithmatex">\(V\)</span> vocabulary size.</p>
