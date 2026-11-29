@@ -376,6 +376,10 @@ a:focus-visible, button:focus-visible, #grab:focus-visible { outline: 2px solid 
 .prose .katex { font-size: 1.1em; }
 .prose .katex-display { margin: 0; }
 
+/* Posts and notes are read for a long time, so they swap the electric violet for
+   a near-black violet with soft white type. The accents stay the same. */
+body:has(.prose) { --bg: #150a24; --surface: #24143d; --ink: #f1ecf9; --muted: #b9a9d6; --line: rgba(255, 255, 255, 0.14); }
+
 /* Long posts and notes: a contents panel, and a column that scales with the screen.
    The article keeps a readable line length (about 75 characters) at every size:
    on phones it fills the screen, on laptops it sits beside the contents, and on

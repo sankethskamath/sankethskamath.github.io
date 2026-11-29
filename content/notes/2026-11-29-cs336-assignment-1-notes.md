@@ -116,12 +116,6 @@ b"\xe7\x89".decode("utf-8", errors="replace")   # '�'  (the replacement charac
 
 With `errors="replace"`, malformed bytes become `U+FFFD` (�) and decoding never raises. The same issue shows up when streaming generated text token by token: you may have to hold back bytes until a character is complete.
 
-### Summary
-
-- Unicode maps characters to integers. UTF-8 maps those integers to one to four bytes.
-- Tokenizers start from UTF-8 bytes: a 256-entry base vocabulary that covers all text.
-- Bytes only decode in complete groups. Concatenate before decoding, and decode model output with `errors="replace"`.
-
 ## 2. Tokenization
 
 A tokenizer maps a string to a list of integer IDs and back. The choice of tokenizer fixes the vocabulary size $V$ (which sets the size of the embedding and output layers) and the sequence length for a given text (which sets the cost of everything else).
@@ -410,13 +404,6 @@ Other things to keep in mind:
 - **Losses are not comparable across tokenizers.** Per-token cross-entropy depends on what a token is. Compare models with different tokenizers in bits per byte (chapter 3).
 - **Longest tokens are informative.** Looking at the longest entries in a trained vocabulary is a quick sanity check: they should be recognizable frequent words or phrases from the corpus, usually with a leading space.
 
-### Summary
-
-- BPE starts from 256 bytes and greedily merges the most frequent adjacent pair until the vocabulary reaches the target size.
-- Pre-tokenization makes training tractable and keeps tokens within word boundaries. Special tokens bypass BPE entirely.
-- Encoding replays merges in learned order. Decoding concatenates bytes and decodes once, tolerantly.
-- Speed comes from parallel pre-tokenization, incremental pair counts, and caching.
-
 ## 3. Language modeling basics
 
 ### 3.1 Autoregressive factorization
@@ -515,13 +502,6 @@ Perplexity is the same information as the loss on a different scale. It is commo
 $$\text{bits per byte} = \frac{\text{loss in nats per token}}{\ln 2 \times \text{bytes per token}}.$$
 
 - There is a direct link to compression: a model with cross-entropy $H$ bits per token can, paired with an arithmetic coder, compress text to about $H$ bits per token. A better language model is a better compressor.
-
-### Summary
-
-- Language modeling is next-token prediction, justified exactly by the chain rule.
-- The model maps $(B, T)$ token IDs to $(B, T, V)$ logits, and one forward pass trains all $T$ positions at once thanks to causal masking.
-- The loss is mean cross-entropy, computed with the log-sum-exp trick. Expect about $\ln V$ at initialization.
-- Perplexity is $\exp(\text{loss})$. Use bits per byte to compare across tokenizers.
 
 ## 4. Transformer building blocks
 
@@ -881,15 +861,6 @@ The tables are registered as **buffers**, not parameters: they move with the mod
 
 A good test of an implementation: for random $q$ and $k$, the dot product of RoPE($q$, position $m$) with RoPE($k$, position $n$) should be unchanged when both positions are shifted by the same amount.
 
-### Summary
-
-- Linear layers have no bias and are stored as `(d_out, d_in)`. Initialization aims to preserve variance.
-- RMSNorm rescales by the root mean square. Pre-norm keeps the residual path clean.
-- SwiGLU is a gated FFN with three matrices and $d_\text{ff} \approx \frac{8}{3}d$.
-- Attention is a softmax-weighted average of values, scaled by $\sqrt{d_k}$, restricted by a causal mask.
-- Multi-head attention runs several attentions in parallel subspaces, with heads handled as a batch dimension.
-- RoPE rotates queries and keys so that attention scores depend on relative position.
-
 ## 5. The full model
 
 ### 5.1 The Transformer block and the residual stream
@@ -1060,13 +1031,6 @@ Training memory has four parts:
 4. **Activations** saved for backpropagation. These scale with batch size: roughly $B \cdot T \cdot d$ floats for each of several intermediate tensors per block, plus $B \cdot h \cdot T^2$ per block for the attention matrices.
 
 So the fixed cost is about $4P$ floats ($16P$ bytes in single precision), and the activation cost grows linearly with batch size. For the 2.13-billion-parameter example, the fixed part alone is about 34 GB, before any activations. That is why batch size is the first thing to reduce when memory runs out, and why large models train in lower precision.
-
-### Summary
-
-- A block is two pre-norm residual updates: attention, then FFN. The residual stream carries the representation through the whole stack.
-- The LM is embedding → $L$ blocks → final norm → linear head, and it returns logits.
-- Parameters: $2Vd + L(4d^2 + 3\,d\,d_\text{ff})$, up to small terms. Compute per token is about twice the non-embedding parameter count.
-- The FFN dominates compute at ordinary context lengths. Attention's $T^2$ terms dominate only for very long contexts.
 
 ## 6. Optimization
 
@@ -1283,13 +1247,6 @@ clip_gradients(model.parameters(), max_norm=1.0)
 optimizer.step()
 ```
 
-### Summary
-
-- SGD steps against the gradient. The learning rate decides between slow, fast and divergent.
-- Adam scales each parameter's step by a running estimate of its gradient magnitude, with momentum and bias correction.
-- AdamW applies weight decay directly to the weights, outside the adaptive update.
-- Warm up linearly, then decay along a cosine. Clip the global gradient norm.
-
 ## 7. Training in practice
 
 The model, loss and optimizer are in place. This chapter covers the plumbing that turns them into a training run: feeding data, saving progress, the loop itself, and how to choose and debug hyperparameters.
@@ -1496,13 +1453,6 @@ So tune batch size and learning rate together, retuning the learning rate for ea
 
 Change one thing at a time, and keep a log of what was tried and what happened.
 
-### Summary
-
-- Training data is one long token array. A batch is a set of random windows, with targets shifted by one.
-- Memory-map large datasets. Checkpoint the model, the optimizer and the iteration.
-- Verify the initial loss, overfit one batch, then scale up.
-- Tune the learning rate first, on a log grid. The best value is usually just under the unstable one.
-
 ## 8. Text generation
 
 A trained language model gives a distribution over the next token. Generating text means using that distribution repeatedly. This procedure is called **decoding**.
@@ -1619,12 +1569,6 @@ The condition `cum - sorted_p >= top_p` compares the mass *before* each token wi
 - When generated text is bad, look at samples at several settings before blaming the model. Conversely, no decoding setting fixes an undertrained model.
 
 Sample quality is also a useful qualitative check during training, alongside the loss: a small model trained on simple stories should produce grammatical, mostly coherent stories, with characters and events that persist across sentences.
-
-### Summary
-
-- Generation feeds the model its own output, one token at a time, until `<|endoftext|>`.
-- Temperature sharpens or flattens the distribution without changing token ranks.
-- Top-p keeps the smallest high-probability set with mass at least $p$, adapting to the model's confidence.
 
 ## 9. What the design choices buy you
 
