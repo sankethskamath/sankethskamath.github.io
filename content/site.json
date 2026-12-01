@@ -5,7 +5,7 @@
   "url": "https://sankethskamath.github.io",
   "description": "Sanketh Kamath is a Princeton senior and undergraduate researcher in the Hazan Lab at Google DeepMind @ Princeton, working on game-theoretic approaches to AI alignment.",
   "affiliation": "ML research · Princeton University",
-  "tagline": "Princeton senior and undergraduate researcher in the Hazan Lab at Google DeepMind&nbsp;@&nbsp;Princeton. I work on <strong>game-theoretic approaches to AI alignment</strong>.",
+  "tagline": "<span class=\"tagline-line\">Princeton senior and undergraduate researcher in the Hazan Lab at Google DeepMind&nbsp;@&nbsp;Princeton.</span><span class=\"tagline-line\">I work on <strong><span class=\"nowrap\">game-theoretic</span> approaches to AI alignment</strong>.</span>",
   "email": "sankethk@princeton.edu",
   "links": [
     {

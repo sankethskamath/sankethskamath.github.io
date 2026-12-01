@@ -102,12 +102,15 @@ a:focus-visible, button:focus-visible, #grab:focus-visible { outline: 2px solid 
 .tagline {
   position: relative;
   z-index: 2;
-  max-width: 27rem;
+  max-width: 36rem;
   font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
   line-height: 1.45;
   color: var(--muted);
 }
 .tagline strong { color: var(--ink); font-weight: 500; }
+/* Each sentence of the bio is its own block, with its lines kept even in length. */
+.tagline-line { display: block; text-wrap: balance; }
+.nowrap { white-space: nowrap; }
 
 /* The blob's stage: a square that sets the blob's size and position. */
 .stage {
