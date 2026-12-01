@@ -271,7 +271,6 @@ def build_home():
 </main>
 <nav class="home-nav" aria-label="Sections">
     {pills}
-  <span class="home-hint mono">Press the blob to squeeze it, drag to stretch it</span>
 </nav>
 </div>
 <script src="assets/js/site.js" defer></script>

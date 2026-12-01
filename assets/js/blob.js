@@ -129,7 +129,7 @@
   var grabEl = document.getElementById('grab');
   if (!canvas || !stage || !grabEl) return;
 
-  function fallback() { stage.classList.add('no-gl'); document.documentElement.classList.add('no-blob'); }
+  function fallback() { stage.classList.add('no-gl'); }
 
   var gl = null;
   try { gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true }); } catch (e) { gl = null; }

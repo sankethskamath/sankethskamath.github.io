@@ -183,8 +183,6 @@ a:focus-visible, button:focus-visible, #grab:focus-visible { outline: 2px solid 
 .pill::after { content: "→"; font-family: var(--font-mono); font-size: 0.875em; transition: transform 160ms; }
 .pill:hover { background: var(--ink); color: var(--bg); }
 .pill:hover::after { transform: translateX(3px); }
-.home-hint { margin-left: auto; color: var(--muted); }
-.no-blob .home-hint { display: none; }
 
 /* Phones and upright tablets: blob on top, name under it. */
 @media (max-width: 47.99rem), (max-aspect-ratio: 1/1) {
@@ -195,7 +193,6 @@ a:focus-visible, button:focus-visible, #grab:focus-visible { outline: 2px solid 
   .name-last { padding-left: 0.3em; }
   .home-nav { padding-top: 0.5rem; }
   .pill { padding: 0.625rem 1.0625rem; }
-  .home-hint { display: none; }
 }
 
 /* ================= Inner pages ================= */
