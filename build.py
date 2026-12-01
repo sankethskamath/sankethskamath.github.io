@@ -296,11 +296,10 @@ def build_projects():
         if p.get("links"):
             main.append(f'<p class="row-links">{link_list(p["links"])}</p>')
         rows.append(row(ph(p["when"]), "\n          ".join(main)))
-    body = page_head("Projects", "Research and things I've built, newest first.") + f"""
+    listing = f'<ul class="rows">\n{chr(10).join(rows)}\n    </ul>' if rows else '<p class="empty">Work in progress. Projects will be posted here soon.</p>'
+    body = page_head("Projects", "Research and things I've built.") + f"""
   <div class="page-body">
-    <ul class="rows">
-{chr(10).join(rows)}
-    </ul>
+    {listing}
   </div>"""
     return inner_page("projects", "Projects", "Research projects and things built by Sanketh Kamath.", "projects.html", body)
 
@@ -373,7 +372,7 @@ def build_resume_pdf():
 
 def build_blog(posts):
     rows = entry_rows(posts, "posts")
-    listing = f'<ul class="rows">\n{chr(10).join(rows)}\n    </ul>' if rows else '<p class="empty">Nothing here yet. The first post is on its way.</p>'
+    listing = f'<ul class="rows">\n{chr(10).join(rows)}\n    </ul>' if rows else '<p class="empty">Work in progress. Posts will appear here soon.</p>'
     body = page_head("Blog", "Longer pieces on AI research, and the things I got wrong the first time.") + f"""
   <div class="page-body">
     {listing}
@@ -434,7 +433,7 @@ def entry_rows(entries, kind):
 
 def build_notes(notes):
     rows = entry_rows(notes, "notes")
-    listing = f'<ul class="rows">\n{chr(10).join(rows)}\n    </ul>' if rows else '<p class="empty">No notes yet.</p>'
+    listing = f'<ul class="rows">\n{chr(10).join(rows)}\n    </ul>' if rows else '<p class="empty">Work in progress. Notes will be posted here soon.</p>'
     body = page_head("Notes", "Working notes: papers I'm reading, derivations, experiments that surprised me, and ideas that aren't posts yet.") + f"""
   <div class="page-body">
     {listing}

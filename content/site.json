@@ -8,54 +8,18 @@
   "tagline": "I work on <strong>game-theoretic approaches to AI alignment</strong>, from regret minimization to incentive design for multi-agent LLM training.",
   "email": "sankethk@princeton.edu",
   "links": [
-    { "label": "LinkedIn", "text": "linkedin.com/in/sankethk", "url": "https://www.linkedin.com/in/sankethk" },
-    { "label": "GitHub", "text": "github.com/sankethskamath", "url": "https://github.com/sankethskamath" }
-  ],
-
-  "projects": [
     {
-      "when": "2026, ongoing",
-      "title": "Game-theoretic approaches to AI alignment",
-      "sub": "Undergraduate research, Google DeepMind @ Princeton (Hazan Lab).",
-      "text": "Research on regret minimization in large games, equilibrium computation, and incentive design for multi-agent LLM training.",
-      "tags": ["game theory", "AI alignment", "multi-agent LLMs"],
-      "links": []
+      "label": "LinkedIn",
+      "text": "linkedin.com/in/sankethk",
+      "url": "https://www.linkedin.com/in/sankethk"
     },
     {
-      "when": "2026",
-      "title": "Market microstructure: order-flow toxicity and trade-signing",
-      "sub": "An empirical study of adverse selection in US equities.",
-      "bullets": [
-        "Measured adverse selection on 10.7M US equity orders across 5 tickers and 29 days using post-trade markouts and block-bootstrapped confidence intervals.",
-        "Benchmarked Lee-Ready, tick, quote, and EMO rules against ground-truth labels; found errors concentrate in a narrow near-mid band where Lee-Ready's 98% accuracy hides a reversal of the market maker's “quote/no-quote” decision.",
-        "Showed the standard (1-2p) attenuation correction fails: non-uniform errors mean global shrinkage reprices unaffected states and understates true adverse selection exactly where market makers get picked off."
-      ],
-      "tags": ["Python", "Pandas", "NumPy"],
-      "links": []
-    },
-    {
-      "when": "2024",
-      "title": "Deep learning for infant kidney ultrasound",
-      "sub": "Machine learning research internship, Children's National Hospital.",
-      "bullets": [
-        "Developed a WideResNet model to detect hydronephrosis in infants with PyTorch and MONAI, reaching 92% accuracy on kidney ultrasound data.",
-        "Fine-tuned generative models such as Stable Diffusion and StyleGAN3 to generate scientifically accurate images of syndromic infants, enlarging the dataset for classification models by 18%."
-      ],
-      "tags": ["PyTorch", "MONAI", "generative models"],
-      "links": []
-    },
-    {
-      "when": "2026",
-      "title": "This website",
-      "sub": "A hand-built static site with no framework.",
-      "text": "The blob on the home page is a noise-displaced sphere drawn in plain WebGL, with spring physics for the squash and stretch. Posts and notes are Markdown files turned into pages by a short Python script.",
-      "tags": ["WebGL", "Python"],
-      "links": [
-        { "text": "Source", "url": "https://github.com/sankethskamath/sankethskamath.github.io" }
-      ]
+      "label": "GitHub",
+      "text": "github.com/sankethskamath",
+      "url": "https://github.com/sankethskamath"
     }
   ],
-
+  "projects": [],
   "resume": [
     {
       "label": "Education",
@@ -126,9 +90,18 @@
     {
       "label": "Skills",
       "items": [
-        { "when": "Languages", "text": "Proficient in Python and Java. Familiar with R, JavaScript, and SQL." },
-        { "when": "Technologies", "text": "Proficient in Pandas, NumPy, and PyTorch. Familiar with React.js, Git, and SciPy." },
-        { "when": "Activities", "text": "Tiger Investments, Annex Capital (student-run fund), Blockchain Club, intramural soccer." }
+        {
+          "when": "Languages",
+          "text": "Proficient in Python and Java. Familiar with R, JavaScript, and SQL."
+        },
+        {
+          "when": "Technologies",
+          "text": "Proficient in Pandas, NumPy, and PyTorch. Familiar with React.js, Git, and SciPy."
+        },
+        {
+          "when": "Activities",
+          "text": "Tiger Investments, Annex Capital (student-run fund), Blockchain Club, intramural soccer."
+        }
       ]
     }
   ]
